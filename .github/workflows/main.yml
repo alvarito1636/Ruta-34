@@ -1,0 +1,23 @@
+name: Crear APK Asfalto Ibérico
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar proyecto
+        uses: actions/checkout@v4
+
+      - name: Preparar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Crear proyecto Android
+        run: |
+          mkdir -p app/src/main/assets
+          unzip -o asfalto_v18.html.zip -d app/src/main/assets
